@@ -1,46 +1,60 @@
-<h1 align="center"> NLW #10 Copa </h1>
+<div align="center">
 
-<p align="center">
-Evento exclusivo e gratuito, promovido pela Rocketseat para ensino de tecnologias WEB.
-</p>
+# Meu Projeto
 
-<p align="center">
-  <a href="#-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-projeto">Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-layout">Layout</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#memo-licença">Licença</a>
-</p>
+**Meu espaço de prática e aprendizado em desenvolvimento web.**
 
-<p align="center">
-  <img alt="License" src="https://img.shields.io/static/v1?label=license&message=MIT&color=49AA26&labelColor=000000">
-</p>
+<img src="assets/banner.svg" alt="Banner Meu Projeto — aprendendo HTML, CSS e JavaScript" width="100%">
 
 <br>
 
-<p align="center">
-  <img alt="calendario da copa" src=".github/preview.jpg" width="100%">
-</p>
+![HTML](https://img.shields.io/badge/HTML-estrutura-orange?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-estilo-blue?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-interatividade-yellow?style=for-the-badge&logo=javascript&logoColor=black)
 
-## 🚀 Tecnologias
-
-Esse projeto foi desenvolvido com as seguintes tecnologias:
-
-- HTML e CSS
-- JavaScript
-- Git e Github
-
-## 💻 Projeto
-
-O Calendário da Copa é um projeto que mostra os jogos da Copa de 2022.
-
-## 🔖 Layout
-
-Você pode visualizar o layout do projeto através [DESSE LINK](https://www.figma.com/file/J1Z33MISC22YZB8wfxiIns/NLW-Copa-Explorer/duplicate). É necessário ter conta no [Figma](https://figma.com) para acessá-lo.
-
-## :memo: Licença
-
-Esse projeto está sob a licença MIT.
+</div>
 
 ---
 
-Feito com ♥ by Rocketseat :wave: [Participe da nossa comunidade!](https://discord.gg/rocketseat)
+## 💻 Sobre o projeto
+
+Este repositório é um projeto de estudo criado para praticar os fundamentos do desenvolvimento web. A página inicial apresenta uma mensagem de boas-vindas e um botão interativo.
+
+## 🚀 Tecnologias
+
+- **HTML:** organiza o conteúdo da página.
+- **CSS:** define cores, espaçamentos e aparência.
+- **JavaScript:** adiciona interação ao botão.
+- **Git e GitHub:** ajudam a registrar e organizar as alterações do projeto.
+
+## 📁 Estrutura de pastas
+
+```text
+projeto/
+├── assets/
+│   └── banner.svg
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+├── index.html
+└── README.md
+```
+
+## ▶️ Como visualizar
+
+1. Abra o arquivo `index.html`.
+2. Use uma prévia de HTML ou hospede o projeto com o GitHub Pages.
+3. Clique no botão **“Clique aqui”** para testar a interação.
+
+## 🎯 Objetivo
+
+Aprender na prática, melhorar aos poucos e registrar cada etapa da evolução.
+
+---
+
+<div align="center">
+
+Feito com dedicação durante os estudos de programação. ✨
+
+</div>

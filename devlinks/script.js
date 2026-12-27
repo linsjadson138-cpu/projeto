@@ -1,15 +1,15 @@
-const switchButton = document.querySelector("#switch");
+const themeButton = document.querySelector("#theme-toggle");
 
-switchButton.addEventListener("click", () => {
+themeButton.addEventListener("click", () => {
   const isLight = document.body.classList.toggle("light");
 
-  switchButton.setAttribute("aria-pressed", String(isLight));
-  switchButton.setAttribute(
+  themeButton.setAttribute("aria-pressed", String(isLight));
+  themeButton.setAttribute(
     "aria-label",
     isLight ? "Ativar tema escuro" : "Ativar tema claro"
   );
 
   document
     .querySelector('meta[name="theme-color"]')
-    .setAttribute("content", isLight ? "#e8e8e8" : "#101010");
+    .setAttribute("content", isLight ? "#e9edf0" : "#10151d");
 });

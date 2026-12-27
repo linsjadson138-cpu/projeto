@@ -4,10 +4,26 @@ const themeColor = document.querySelector('meta[name="theme-color"]');
 
 const THEME_KEY = "jadson-devlinks-theme";
 
+function updateProfilePhoto(theme) {
+  const nextPhoto = theme === "light"
+    ? profilePhoto.dataset.lightSrc
+    : profilePhoto.dataset.darkSrc;
+
+  if (!nextPhoto) return;
+
+  // Libera uma nova tentativa sempre que o tema mudar.
+  profilePhoto.dataset.showingFallback = "false";
+
+  if (profilePhoto.getAttribute("src") !== nextPhoto) {
+    profilePhoto.src = nextPhoto;
+  }
+}
+
 function applyTheme(theme, savePreference = true) {
   const isLight = theme === "light";
 
   document.body.classList.toggle("light", isLight);
+  document.documentElement.style.colorScheme = isLight ? "light" : "dark";
 
   themeButton.setAttribute("aria-pressed", String(isLight));
   themeButton.setAttribute(
@@ -16,25 +32,16 @@ function applyTheme(theme, savePreference = true) {
   );
 
   if (themeColor) {
-    themeColor.setAttribute(
-      "content",
-      isLight ? "#f5f1fa" : "#101015"
-    );
+    themeColor.setAttribute("content", isLight ? "#f5f1fa" : "#101015");
   }
 
-  const nextPhoto = isLight
-    ? profilePhoto.dataset.lightSrc
-    : profilePhoto.dataset.darkSrc;
-
-  if (nextPhoto && profilePhoto.getAttribute("src") !== nextPhoto) {
-    profilePhoto.src = nextPhoto;
-  }
+  updateProfilePhoto(theme);
 
   if (savePreference) {
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch (error) {
-      // O tema continua funcionando mesmo quando o navegador bloqueia o armazenamento.
+      // A troca de tema continua funcionando sem armazenamento local.
     }
   }
 }
@@ -47,7 +54,18 @@ themeButton.addEventListener("click", () => {
   applyTheme(currentTheme === "light" ? "dark" : "light");
 });
 
-// Mantém a preferência escolhida quando a página é aberta novamente.
+// Se uma foto não carregar, tenta a foto pública do perfil GitHub.
+profilePhoto.addEventListener("error", () => {
+  if (profilePhoto.dataset.showingFallback === "true") return;
+
+  const fallback = profilePhoto.dataset.fallbackSrc;
+  if (!fallback) return;
+
+  profilePhoto.dataset.showingFallback = "true";
+  profilePhoto.src = fallback;
+});
+
+// Restaura o tema escolhido anteriormente.
 let initialTheme = "dark";
 
 try {
@@ -57,15 +75,7 @@ try {
     initialTheme = savedTheme;
   }
 } catch (error) {
-  // Usa o tema escuro padrão se o armazenamento estiver indisponível.
+  // Mantém o tema escuro como padrão.
 }
 
 applyTheme(initialTheme, false);
-
-// Se uma das fotos externas sair do ar, usa a imagem pública do perfil GitHub.
-profilePhoto.addEventListener("error", () => {
-  if (profilePhoto.dataset.fallbackUsed === "true") return;
-
-  profilePhoto.dataset.fallbackUsed = "true";
-  profilePhoto.src = profilePhoto.dataset.fallbackSrc;
-});

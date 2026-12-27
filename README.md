@@ -1,19 +1,46 @@
-# Meu Projeto
+<h1 align="center"> NLW #10 Copa </h1>
 
-Projeto inicial para praticar HTML, CSS e JavaScript diretamente pelo navegador com o GitHub.
+<p align="center">
+Evento exclusivo e gratuito, promovido pela Rocketseat para ensino de tecnologias WEB.
+</p>
 
-## Estrutura
+<p align="center">
+  <a href="#-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-projeto">Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-layout">Layout</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#memo-licença">Licença</a>
+</p>
 
-- `index.html`: estrutura da página.
-- `css/style.css`: aparência e estilos.
-- `js/script.js`: interação do botão.
+<p align="center">
+  <img alt="License" src="https://img.shields.io/static/v1?label=license&message=MIT&color=49AA26&labelColor=000000">
+</p>
 
-## Como testar
+<br>
 
-Abra o arquivo `index.html` pelo recurso de visualização/editor que estiver usando.
+<p align="center">
+  <img alt="calendario da copa" src=".github/preview.jpg" width="100%">
+</p>
 
-## Próximos passos
+## 🚀 Tecnologias
 
-1. Alterar o título e os textos.
-2. Mudar as cores em `css/style.css`.
-3. Editar a mensagem em `js/script.js`.
+Esse projeto foi desenvolvido com as seguintes tecnologias:
+
+- HTML e CSS
+- JavaScript
+- Git e Github
+
+## 💻 Projeto
+
+O Calendário da Copa é um projeto que mostra os jogos da Copa de 2022.
+
+## 🔖 Layout
+
+Você pode visualizar o layout do projeto através [DESSE LINK](https://www.figma.com/file/J1Z33MISC22YZB8wfxiIns/NLW-Copa-Explorer/duplicate). É necessário ter conta no [Figma](https://figma.com) para acessá-lo.
+
+## :memo: Licença
+
+Esse projeto está sob a licença MIT.
+
+---
+
+Feito com ♥ by Rocketseat :wave: [Participe da nossa comunidade!](https://discord.gg/rocketseat)

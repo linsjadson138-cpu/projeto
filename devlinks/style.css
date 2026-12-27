@@ -17,15 +17,15 @@ body {
   color: var(--text-color);
   font-family: "Inter", sans-serif;
   background: #101010;
-  background-image: radial-gradient(ellipse at top, #303030 0%, #101010 55%, #080808 100%);
+  background-image: radial-gradient(ellipse at top, #303030 0%, #101010 58%, #080808 100%);
   background-attachment: fixed;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 body.light {
   --text-color: #111111;
   --surface-color: rgba(255, 255, 255, 0.55);
-  --surface-hover: rgba(255, 255, 255, 0.8);
+  --surface-hover: rgba(255, 255, 255, 0.85);
   --stroke-color: rgba(0, 0, 0, 0.5);
   --highlight-color: rgba(0, 0, 0, 0.1);
   background: #e8e8e8;
@@ -34,7 +34,7 @@ body.light {
 
 #container {
   width: 100%;
-  max-width: 588px;
+  max-width: 360px;
   margin: 56px auto 0;
   padding: 0 24px;
 }
@@ -45,11 +45,13 @@ body.light {
 }
 
 #profile img {
+  display: block;
   width: 112px;
   height: 112px;
+  margin: 0 auto;
   object-fit: cover;
-  border-radius: 50%;
   border: 2px solid var(--stroke-color);
+  border-radius: 50%;
   padding: 3px;
 }
 
@@ -61,36 +63,59 @@ body.light {
 }
 
 #theme-toggle {
-  position: relative;
   display: block;
   width: 64px;
-  height: 24px;
+  height: 28px;
   margin: 4px auto 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toggle-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 64px;
+  height: 24px;
+  padding: 3px 6px;
   border: 1px solid var(--stroke-color);
   border-radius: 999px;
   background: var(--surface-color);
-  cursor: pointer;
   transition: background 0.2s ease;
 }
 
-#theme-toggle:hover {
+#theme-toggle:hover .toggle-track {
   background: var(--highlight-color);
 }
 
-.toggle-icon {
+.toggle-track svg {
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--text-color);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toggle-ball {
   position: absolute;
-  top: 50%;
-  left: 3px;
+  top: 2px;
+  left: 2px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
   background: var(--text-color);
-  transform: translateY(-50%);
-  transition: left 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
-body.light .toggle-icon {
-  left: 41px;
+body.light .toggle-ball {
+  transform: translateX(40px);
 }
 
 #links {
@@ -104,6 +129,7 @@ body.light .toggle-icon {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 56px;
   padding: 16px 24px;
   border: 1px solid var(--stroke-color);
   border-radius: 8px;
@@ -113,7 +139,7 @@ body.light .toggle-icon {
   text-decoration: none;
   font-size: 16px;
   font-weight: 500;
-  transition: background 0.2s, border 0.2s, transform 0.2s;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 #links a:hover {
@@ -122,21 +148,24 @@ body.light .toggle-icon {
   transform: translateY(-2px);
 }
 
+#links a:focus-visible,
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 4px;
+}
+
 footer {
   padding: 24px 0;
+  color: var(--text-color);
   text-align: center;
   font-size: 14px;
 }
 
+footer span {
+  color: #e85d75;
+}
+
 @media (min-width: 700px) {
-  body {
-    background-image: radial-gradient(ellipse at top, #383838 0%, #111111 55%, #080808 100%);
-  }
-
-  body.light {
-    background-image: radial-gradient(ellipse at top, #ffffff 0%, #e4e4e4 60%, #c9c9c9 100%);
-  }
-
   #container {
     margin-top: 80px;
   }

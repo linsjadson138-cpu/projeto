@@ -58,3 +58,14 @@ Aprender na prática, melhorar aos poucos e registrar cada etapa da evolução.
 Feito com dedicação durante os estudos de programação. ✨
 
 </div>
+
+
+## 🌐 Projeto DevLinks — Rocketseat Discover
+
+Também estou desenvolvendo o **DevLinks**, um cartão de visitas online criado com HTML, CSS e JavaScript.
+
+- **Abrir o projeto:** [DevLinks no GitHub Pages](https://linsjadson138-cpu.github.io/projeto/)
+- **Ver os arquivos:** [pasta devlinks](./devlinks/)
+- **Tecnologias:** HTML, CSS, JavaScript e Git/GitHub.
+
+> O endereço público ficará disponível depois que o GitHub Pages for ativado nas configurações do repositório.

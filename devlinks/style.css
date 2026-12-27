@@ -31,7 +31,11 @@ body.light {
 body {
   min-height: 100vh;
   color: var(--text-color);
-  background: var(--background) no-repeat center center / cover fixed;
+  background-image: var(--background);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
   transition: color 0.3s ease, background 0.3s ease;
 }
 

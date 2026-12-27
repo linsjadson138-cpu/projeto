@@ -1,83 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10131d">
-  <meta name="description" content="DevLinks de Jadson — meus projetos, estudos e caminhos na programação.">
-  <title>Jadson | DevLinks</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <main class="page">
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Links e projetos de Jadson." />
+    <meta name="theme-color" content="#0b0b0b" />
+    <title>Jadson | DevLinks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main id="container">
+      <section id="profile" aria-label="Perfil">
+        <img
+          src="https://avatars.githubusercontent.com/u/362289779?v=4"
+          alt="Avatar de Jadson"
+          onerror="this.src='https://github.com/identicons/linsjadson138-cpu.png'"
+        />
+        <p> @jadson.dev </p>
+      </section>
 
-    <header class="topbar">
-      <a class="brand" href="#inicio" aria-label="Ir para o início">
-        <span class="brand-mark">J<span>.</span></span>
-        <span>DEVLINKS</span>
-      </a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema claro" title="Alternar tema">
-        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.6A8.8 8.8 0 0 1 8.4 3.2 8.9 8.9 0 1 0 20.8 15.6Z"></path></svg>
+      <button id="theme-toggle" type="button" aria-label="Ativar tema claro" title="Alternar tema">
+        <span class="toggle-icon" aria-hidden="true"></span>
       </button>
-    </header>
 
-    <section class="profile" id="inicio">
-      <div class="avatar-wrap">
-        <img class="avatar" src="https://avatars.githubusercontent.com/u/362289779?v=4" alt="Foto de perfil de Jadson" onerror="this.src='https://github.com/identicons/linsjadson138-cpu.png'">
-        <span class="online-dot" aria-label="Perfil ativo"></span>
-      </div>
-      <p class="eyebrow">ESTUDANTE DE TECNOLOGIA</p>
-      <h1>Olá, eu sou <span>Jadson.</span></h1>
-      <p class="bio">Estou aprendendo programação e construindo meu caminho na tecnologia. Aqui você encontra meus projetos e meus próximos passos.</p>
-      <div class="profile-tags">
-        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git & GitHub</span>
-      </div>
-    </section>
+      <ul id="links">
+        <li>
+          <a href="https://github.com/linsjadson138-cpu" target="_blank" rel="noopener noreferrer">
+            Meu GitHub
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/linsjadson138-cpu/projeto" target="_blank" rel="noopener noreferrer">
+            Meu repositório de projetos
+          </a>
+        </li>
+        <li>
+          <a href="https://www.rocketseat.com.br/discover" target="_blank" rel="noopener noreferrer">
+            Rocketseat Discover
+          </a>
+        </li>
+      </ul>
 
-    <section class="links-section" aria-labelledby="links-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">ME ENCONTRE NA WEB</p>
-          <h2 id="links-title">Meus links</h2>
-        </div>
-        <span class="link-count">03 LINKS</span>
-      </div>
-
-      <nav class="links" aria-label="Links principais">
-        <a class="link-card featured" href="https://github.com/linsjadson138-cpu" target="_blank" rel="noopener noreferrer">
-          <span class="link-icon github-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.01 3.15 1.53.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.22-5.1 5.5.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
-          </span>
-          <span class="link-copy"><strong>Meu GitHub</strong><small>Meus códigos e projetos</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <a class="link-card" href="https://github.com/linsjadson138-cpu/projeto" target="_blank" rel="noopener noreferrer">
-          <span class="link-icon code-icon" aria-hidden="true">&lt;/&gt;</span>
-          <span class="link-copy"><strong>Meu primeiro repositório</strong><small>Veja minha evolução na programação</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <a class="link-card" href="https://www.rocketseat.com.br/discover" target="_blank" rel="noopener noreferrer">
-          <span class="link-icon rocket-icon" aria-hidden="true">✦</span>
-          <span class="link-copy"><strong>Rocketseat Discover</strong><small>Minha jornada de aprendizado</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </nav>
-    </section>
-
-    <footer class="footer">
-      <span class="footer-line"></span>
-      <p>Feito por <strong>Jadson</strong> <span class="heart">♥</span></p>
-      <small>Aprendendo um pouco todos os dias.</small>
-    </footer>
-  </main>
-</body>
+      <footer>
+        <p>Feito com ♥ por Jadson</p>
+      </footer>
+    </main>
+  </body>
 </html>

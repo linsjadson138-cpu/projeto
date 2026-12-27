@@ -1,6 +1,8 @@
 /* =========================================
    JADSON | DEVLINKS
-   Visual inspirado no Discover, com identidade própria
+   Layout baseado no Discover da Rocketseat.
+   Backgrounds do repositório MIT de maykbrito/devlinks:
+   https://github.com/maykbrito/devlinks
 ========================================= */
 
 * {
@@ -11,40 +13,26 @@
 
 :root {
   color-scheme: dark;
+  --text-color: #ffffff;
+  --stroke-color: rgba(255, 255, 255, 0.5);
+  --surface-color: rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(0, 0, 0, 0.02);
+  --highlight-color: rgba(255, 255, 255, 0.2);
 
-  --text-color: #f7f3ff;
-  --muted-color: #c2b7d2;
-  --stroke-color: rgba(255, 255, 255, 0.34);
-  --surface-color: rgba(255, 255, 255, 0.055);
-  --surface-hover: rgba(255, 255, 255, 0.12);
-  --highlight-color: rgba(255, 255, 255, 0.16);
-  --accent-color: #c29bff;
-  --shadow-color: rgba(0, 0, 0, 0.18);
-
-  --background:
-    radial-gradient(ellipse at 12% 10%, rgba(110, 62, 158, 0.36), transparent 34%),
-    radial-gradient(ellipse at 88% 32%, rgba(69, 48, 111, 0.34), transparent 36%),
-    radial-gradient(ellipse at 50% 100%, rgba(31, 93, 119, 0.22), transparent 42%),
-    #101015;
+  --bg-url: url("https://raw.githubusercontent.com/maykbrito/devlinks/main/assets/bg-mobile.jpg");
+  --switch-icon: url("https://raw.githubusercontent.com/maykbrito/devlinks/main/assets/moon-stars.svg");
 }
 
 body.light {
   color-scheme: light;
+  --text-color: #000000;
+  --stroke-color: rgba(0, 0, 0, 0.5);
+  --surface-color: rgba(0, 0, 0, 0.05);
+  --surface-hover: rgba(0, 0, 0, 0.02);
+  --highlight-color: rgba(0, 0, 0, 0.1);
 
-  --text-color: #21182d;
-  --muted-color: #766b82;
-  --stroke-color: rgba(53, 35, 77, 0.28);
-  --surface-color: rgba(255, 255, 255, 0.42);
-  --surface-hover: rgba(255, 255, 255, 0.78);
-  --highlight-color: rgba(85, 53, 125, 0.12);
-  --accent-color: #7945bd;
-  --shadow-color: rgba(80, 54, 111, 0.09);
-
-  --background:
-    radial-gradient(ellipse at 12% 10%, rgba(199, 160, 255, 0.42), transparent 35%),
-    radial-gradient(ellipse at 88% 32%, rgba(255, 183, 218, 0.40), transparent 36%),
-    radial-gradient(ellipse at 50% 100%, rgba(139, 215, 245, 0.34), transparent 42%),
-    #f5f1fa;
+  --bg-url: url("https://raw.githubusercontent.com/maykbrito/devlinks/main/assets/bg-mobile-light.jpg");
+  --switch-icon: url("https://raw.githubusercontent.com/maykbrito/devlinks/main/assets/sun.svg");
 }
 
 html {
@@ -56,10 +44,10 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   color: var(--text-color);
-  background: var(--background);
+  background: var(--bg-url) no-repeat top center / cover;
   background-attachment: fixed;
   font-family: "Inter", Arial, sans-serif;
-  transition: color 0.35s ease, background-color 0.35s ease;
+  transition: color 0.3s ease, background-color 0.3s ease;
   overflow-x: hidden;
 }
 
@@ -70,56 +58,41 @@ a {
 }
 
 #container {
-  width: min(100% - 40px, 588px);
+  width: 100%;
+  max-width: 588px;
   min-height: 100vh;
   min-height: 100svh;
-  margin: 0 auto;
-  padding: 48px 0 26px;
+  margin: 48px auto 0;
+  padding: 0 24px 18px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  animation: page-enter 0.65s ease both;
 }
 
 /* Perfil */
 
 #profile {
-  width: 100%;
-  padding: 18px 20px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   text-align: center;
+  padding: 20px 24px 18px;
 }
 
 .avatar-ring {
-  width: 118px;
-  height: 118px;
+  width: 112px;
+  height: 112px;
   padding: 3px;
+  margin: 0 auto;
   border-radius: 50%;
   background: linear-gradient(135deg, #bd83ff, #6f82ff 48%, #ee9bd4);
-  box-shadow: 0 8px 30px rgba(135, 89, 192, 0.24);
-  position: relative;
-}
-
-.avatar-ring::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border: 1px solid var(--stroke-color);
-  border-radius: 50%;
-  opacity: 0.7;
-  pointer-events: none;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
 }
 
 #profile img {
   display: block;
   width: 100%;
   height: 100%;
-  border: 3px solid rgba(255, 255, 255, 0.82);
+  border: 3px solid rgba(255, 255, 255, 0.88);
   border-radius: 50%;
   object-fit: cover;
-  background: #ded6e8;
+  background: #ddd;
 }
 
 body:not(.light) #profile img {
@@ -127,107 +100,75 @@ body:not(.light) #profile img {
 }
 
 #profile h1 {
-  margin-top: 19px;
+  margin-top: 12px;
   color: var(--text-color);
-  font-size: 25px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.7px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.1px;
 }
 
-#profile p {
-  margin-top: 8px;
-  color: var(--muted-color);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-/* Controle de tema */
-
-.theme-area {
-  margin: 25px 0 17px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.theme-label {
-  color: var(--muted-color);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-}
+/* Seletor de tema: medidas e alinhamento do modelo Mayk */
 
 #switch {
-  width: 64px;
-  height: 34px;
   position: relative;
+  width: 64px;
+  height: 32px;
+  margin: 4px auto 10px;
 }
 
-.switch-track {
+#switch span {
+  display: block;
   position: absolute;
-  inset: 4px 0;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 64px;
+  height: 24px;
   border: 1px solid var(--stroke-color);
-  border-radius: 999px;
+  border-radius: 9999px;
   background: var(--surface-color);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 #theme-toggle {
-  width: 34px;
-  height: 34px;
   position: absolute;
-  z-index: 1;
-  top: 0;
+  top: 50%;
   left: 0;
+  z-index: 1;
+  transform: translateY(-50%);
   display: grid;
   place-items: center;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 0;
   border-radius: 50%;
-  color: #17121e;
-  background: #fff;
-  box-shadow: 0 2px 8px var(--shadow-color);
+  background: #ffffff var(--switch-icon) no-repeat center / 17px 17px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
   cursor: pointer;
-  transition: left 0.25s ease, background 0.25s ease, transform 0.2s ease;
-}
-
-#theme-toggle:hover {
-  transform: scale(1.06);
+  transition: left 0.2s ease, outline 0.2s ease, background-image 0.2s ease;
 }
 
 #theme-toggle svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-#theme-toggle .sun-icon {
   display: none;
 }
 
 body.light #theme-toggle {
-  left: 30px;
-  color: #5b3b86;
-  background: #fff;
+  left: 32px;
 }
 
-body.light #theme-toggle .moon-icon {
-  display: none;
+#theme-toggle:hover {
+  outline: 8px solid var(--highlight-color);
 }
 
-body.light #theme-toggle .sun-icon {
-  display: block;
+#theme-toggle:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 4px;
 }
 
-/* Cartões de links */
+/* Links principais: redes pessoais ficam somente nos ícones inferiores */
 
 nav[aria-label="Links principais"] {
   width: 100%;
@@ -237,184 +178,165 @@ nav[aria-label="Links principais"] {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 10px 0 8px;
+  gap: 16px;
+  padding: 18px 0 10px;
   list-style: none;
 }
 
 #links a {
-  min-height: 56px;
-  width: 100%;
-  padding: 16px 48px 16px 24px;
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 54px;
+  padding: 16px 24px;
+  position: relative;
 
   border: 1px solid var(--stroke-color);
-  border-radius: 9px;
+  border-radius: 8px;
   color: var(--text-color);
   background: var(--surface-color);
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 
   text-align: center;
   text-decoration: none;
   font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
+  font-weight: 500;
 
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  box-shadow: 0 4px 16px var(--shadow-color);
-
-  transition:
-    background 0.22s ease,
-    border-color 0.22s ease,
-    transform 0.22s ease,
-    box-shadow 0.22s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 #links a .link-arrow {
   position: absolute;
-  right: 19px;
-  color: var(--muted-color);
-  font-size: 17px;
-  font-weight: 400;
+  right: 18px;
+  color: var(--text-color);
   opacity: 0;
-  transform: translate(-4px, 4px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transform: translate(-3px, 2px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 #links a:hover {
-  border-color: var(--accent-color);
   background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px var(--shadow-color);
+  border: 1.5px solid var(--text-color);
+  transform: translateY(-1px);
 }
 
 #links a:hover .link-arrow {
-  opacity: 1;
+  opacity: 0.8;
   transform: translate(0, 0);
 }
 
 #links a:active {
-  transform: translateY(0) scale(0.99);
+  transform: scale(0.99);
 }
 
-/* Ícones sociais */
+/* Redes sociais: ícones coloridos na parte inferior */
 
 #social-links {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 27px 0 14px;
+  align-items: center;
+  gap: 2px;
+  padding: 24px 0;
 }
 
 #social-links a {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 14px;
   border-radius: 50%;
-  color: var(--text-color);
-  background: transparent;
-  transition:
-    background 0.22s ease,
-    border-color 0.22s ease,
-    transform 0.22s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 #social-links a:hover {
   background: var(--highlight-color);
-  border-color: var(--stroke-color);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 #social-links svg {
   display: block;
-  width: 21px;
-  height: 21px;
-  fill: currentColor;
+  width: 23px;
+  height: 23px;
+}
+
+/* Cores oficiais aproximadas de cada rede */
+
+.social-github svg {
+  fill: #f0f6fc;
+}
+
+body.light .social-github svg {
+  fill: #24292f;
+}
+
+.social-instagram svg {
+  fill: #e1306c;
+}
+
+.social-tiktok svg {
+  fill: #25f4ee;
+  filter: drop-shadow(1.5px 0 #fe2c55);
+}
+
+.social-youtube svg {
+  fill: #ff0033;
 }
 
 /* Rodapé */
 
 footer {
   margin-top: auto;
-  padding: 32px 0 5px;
-  color: var(--muted-color);
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-footer strong {
+  padding: 22px 0 4px;
   color: var(--text-color);
-  font-weight: 600;
+  text-align: center;
+  font-size: 14px;
 }
 
 footer span {
-  color: #ee729d;
+  color: #f05b75;
 }
 
 /* Acessibilidade */
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent-color);
+a:focus-visible {
+  outline: 2px solid var(--text-color);
   outline-offset: 4px;
 }
 
-/* Animações e telas menores */
+/* Desktop: imagens de fundo originais do projeto de referência */
 
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+@media (min-width: 700px) {
+  :root {
+    --bg-url: url("https://raw.githubusercontent.com/maykbrito/devlinks/main/assets/bg-desktop.jpg");
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  body.light {
+    --bg-url: url("https://raw.githubusercontent.com/maykbrito/devlinks/main/assets/bg-desktop-light.jpg");
+  }
+
+  #container {
+    margin-top: 56px;
   }
 }
 
 @media (max-width: 480px) {
   #container {
-    width: min(100% - 36px, 400px);
-    padding-top: 34px;
+    width: 100%;
+    margin-top: 24px;
+    padding-right: 24px;
+    padding-left: 24px;
   }
 
   #profile {
-    padding-top: 14px;
+    padding-top: 18px;
   }
 
   #links {
-    gap: 12px;
-  }
-
-  #links a {
-    min-height: 54px;
-    font-size: 14px;
-  }
-
-  #social-links {
-    padding-top: 23px;
-  }
-}
-
-@media (max-width: 340px) {
-  #container {
-    width: calc(100% - 28px);
-  }
-
-  #profile h1 {
-    font-size: 23px;
-  }
-
-  #links a {
-    padding-right: 38px;
-    padding-left: 18px;
+    gap: 14px;
   }
 }
 

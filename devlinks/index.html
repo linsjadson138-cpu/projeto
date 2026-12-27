@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Links e projetos de Jadson." />
+    <meta name="description" content="Acesse os links e projetos de Jadson." />
     <meta name="theme-color" content="#0b0b0b" />
-    <title>Jadson | DevLinks</title>
+    <title>Jadson | Meus links</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -14,39 +14,31 @@
   </head>
   <body>
     <main id="container">
-      <section id="profile" aria-label="Perfil">
+      <section id="profile" aria-label="Perfil de Jadson">
         <img
           src="https://avatars.githubusercontent.com/u/362289779?v=4"
-          alt="Avatar de Jadson"
+          alt="Foto de perfil de Jadson"
           onerror="this.src='https://github.com/identicons/linsjadson138-cpu.png'"
         />
         <p>@linsjadson138-cpu</p>
       </section>
 
       <button id="theme-toggle" type="button" aria-label="Ativar tema claro" title="Alternar tema">
-        <span class="toggle-icon" aria-hidden="true"></span>
+        <span class="toggle-track" aria-hidden="true">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z"/></svg>
+          <span class="toggle-ball"></span>
+        </span>
       </button>
 
-      <ul id="links">
-        <li>
-          <a href="https://github.com/linsjadson138-cpu" target="_blank" rel="noopener noreferrer">
-            Meu GitHub
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/linsjadson138-cpu/projeto" target="_blank" rel="noopener noreferrer">
-            Meu repositório de projetos
-          </a>
-        </li>
-        <li>
-          <a href="https://www.rocketseat.com.br/discover" target="_blank" rel="noopener noreferrer">
-            Rocketseat Discover
-          </a>
-        </li>
+      <ul id="links" aria-label="Meus links">
+        <li><a href="https://github.com/linsjadson138-cpu" target="_blank" rel="noopener noreferrer">Meu GitHub</a></li>
+        <li><a href="https://github.com/linsjadson138-cpu/projeto" target="_blank" rel="noopener noreferrer">Meus projetos</a></li>
+        <li><a href="https://www.rocketseat.com.br/discover" target="_blank" rel="noopener noreferrer">Rocketseat Discover</a></li>
       </ul>
 
       <footer>
-        <p>Feito com ♥ por Jadson</p>
+        <p>Feito com <span aria-label="amor">♥</span> por Jadson</p>
       </footer>
     </main>
   </body>
